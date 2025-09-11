@@ -12,7 +12,8 @@ dependencies = [
     "pytest-xdist (==3.8.0)",
     "pytest (==8.4.1)",
     "allure-pytest (==2.15.0)",
-    "faker (==37.5.3)"
+    "faker (==37.5.3)",
+    "allure-python-commons (>=2.15.0,<3.0.0)"
 ]
 
 
@@ -22,3 +23,9 @@ build-backend = "poetry.core.masonry.api"
 
 [tool.pytest.ini_options]
 addopts = "-v --alluredir=allure-results"
+
+[[tool.poetry.source]]
+name = "mirror"
+url = "https://mirrors.aliyun.com/pypi/simple/"
+priority = "explicit"
+
