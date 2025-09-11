@@ -1,5 +1,4 @@
 import allure
-import pytest
 
 from tests.constants import SUCCESS, NOT_FOUND
 
