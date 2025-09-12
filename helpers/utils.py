@@ -2,10 +2,7 @@ def prepare_custom_user_data(user_data: dict, custom_field: dict) -> dict:
     modifield_data = user_data.copy()
 
     for field, value in custom_field.items():
-        if field in modifield_data:
-            modifield_data[field] = value
-        else:
-            modifield_data[field] = value
+        modifield_data[field] = value
 
     return modifield_data
 

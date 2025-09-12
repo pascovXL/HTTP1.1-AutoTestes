@@ -32,13 +32,17 @@ def user_data():
         "company_name": fake.name(),
         "phone": fake.numerify(text=f'+7{10 * "#"}'),
         "email": fake.email(),
-        "account_number": fake.random_int(min=10**19, max=10**20 - 1),
-        "inn": fake.random_int(min=10**9, max=10**10 - 1),
-        "bik": fake.random_int(min=10**8, max=10**9 - 1)
+        "account_number": fake.random_int(min=10 ** 19, max=10 ** 20 - 1),
+        "inn": fake.random_int(min=10 ** 9, max=10 ** 10 - 1),
+        "bik": fake.random_int(min=10 ** 8, max=10 ** 9 - 1)
     }
 
 
 @pytest.fixture
 def create_seller(api_client, user_data):
     resp = api_client.create_seller(user_data)
+    seller_id = resp.json().get("seller_id")
+    if seller_id is None:
+        raise ValueError(f"id = None. Response: {resp.json()}")
+
     return user_data, resp.json().get("seller_id")

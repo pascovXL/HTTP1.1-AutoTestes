@@ -1,6 +1,6 @@
 import allure
 
-from tests.constants import SUCCESS, NOT_FOUND
+from helpers import constants
 
 
 @allure.feature("Получение продавца")
@@ -10,7 +10,7 @@ def test_get_seller(api_client, create_seller):
     expected_seller, seller_id = create_seller
     resp = api_client.get_seller(seller_id)
     with allure.step("Проверяем статус код и тело ответа"):
-        assert resp.status_code == SUCCESS
+        assert resp.status_code == constants.SUCCESS
         resp_json = resp.json()
         assert resp_json["id"] == seller_id
         assert resp_json["company_name"] == expected_seller["company_name"]
@@ -23,10 +23,10 @@ def test_get_seller(api_client, create_seller):
 
 @allure.feature("Получение продавца")
 @allure.story("Проверка получения несуществующего продавца")
-@allure.tag("Positive")
+@allure.tag("Negative")
 def test_get_not_exist_seller(api_client):
     no_exist_id = 10 ** 9
     resp = api_client.get_seller(no_exist_id)
     with allure.step("Проверяем статус код и тело ответа"):
-        assert resp.status_code == NOT_FOUND
+        assert resp.status_code == constants.NOT_FOUND
         assert resp.json() == {"detail": "Seller not found"}

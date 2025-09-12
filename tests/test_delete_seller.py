@@ -1,7 +1,6 @@
 import allure
 
-from tests.constants import SUCCESS, NOT_FOUND
-
+from helpers import constants
 
 @allure.story("Удаление продавца")
 @allure.title("Проверка успешного удаления продавца")
@@ -10,7 +9,7 @@ def test_delete_user(api_client, create_seller):
     _, seller_id = create_seller
     resp = api_client.delete_seller(seller_id)
     with allure.step("Проверяем статус код"):
-        assert resp.status_code == SUCCESS
+        assert resp.status_code == constants.SUCCESS
 
 
 @allure.story("Удаление продавца")
@@ -20,4 +19,4 @@ def test_delete_not_exist_seller(api_client):
     not_exist_id = 10 ** 9
     resp = api_client.delete_seller(not_exist_id)
     with allure.step("Провевряем статус код"):
-        assert resp.status_code == NOT_FOUND
+        assert resp.status_code == constants.NOT_FOUND
