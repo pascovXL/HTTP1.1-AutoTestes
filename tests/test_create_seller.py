@@ -24,11 +24,12 @@ def test_create_seller(api_client, user_data):
     ("phone", "79434321165")  # без +7
 ])
 def test_create_seller_with_invalid_phone_data(api_client, user_data, field, value):
-    test_data = prepare_custom_user_data(user_data, {field: value})
-    resp = api_client.create_seller(test_data)
+    with allure.step(f"Создание тела запроса с невалидным полем {field}: {value}"):
+        test_data = prepare_custom_user_data(user_data, {field: value})
+        resp = api_client.create_seller(test_data)
 
-    with allure.step("Проверяем статус код"):
-        assert resp.status_code == constants.BAD_REQUEST
+        with allure.step("Проверяем статус код"):
+            assert resp.status_code == constants.BAD_REQUEST
 
 
 @allure.feature("Создание продавца")
@@ -41,11 +42,12 @@ def test_create_seller_with_invalid_phone_data(api_client, user_data, field, val
     ("email", "testemail@gmail.c")  # после . 1 cимвол
 ])
 def test_create_seller_with_invalid_email(api_client, user_data, field, value):
-    test_data = prepare_custom_user_data(user_data, {field: value})
-    resp = api_client.create_seller(test_data)
+    with allure.step(f"Создание тела запроса с невалидным полем {field}: {value}"):
+        test_data = prepare_custom_user_data(user_data, {field: value})
+        resp = api_client.create_seller(test_data)
 
-    with allure.step("Проверяем статус код"):
-        assert resp.status_code == constants.BAD_REQUEST
+        with allure.step("Проверяем статус код"):
+            assert resp.status_code == constants.BAD_REQUEST
 
 
 @allure.feature("Создание продавца")
@@ -56,11 +58,12 @@ def test_create_seller_with_invalid_email(api_client, user_data, field, value):
     ("inn", 13115113215)
 ])
 def test_create_seller_with_invalid_inn(api_client, user_data, field, value):
-    test_data = prepare_custom_user_data(user_data, {field: value})
-    resp = api_client.create_seller(test_data)
+    with allure.step(f"Создание тела запроса с невалидным полем {field}: {value}"):
+        test_data = prepare_custom_user_data(user_data, {field: value})
+        resp = api_client.create_seller(test_data)
 
-    with allure.step("Проверяем статус код"):
-        assert resp.status_code == constants.BAD_REQUEST
+        with allure.step("Проверяем статус код"):
+            assert resp.status_code == constants.BAD_REQUEST
 
 
 @allure.feature("Создание продавца")
@@ -75,11 +78,12 @@ def test_create_seller_with_invalid_inn(api_client, user_data, field, value):
     'bik'
 ])
 def test_create_seller_with_no_field(api_client, user_data, field):
-    test_data = remove_field_from_user_data(user_data, field)
-    resp = api_client.create_seller(test_data)
+    with allure.step(f"Создание тела запроса без поля {field}"):
+        test_data = remove_field_from_user_data(user_data, field)
+        resp = api_client.create_seller(test_data)
 
-    with allure.step("Проверяем статус код"):
-        assert resp.status_code == constants.UNPROCESSABLE_ENTITY
+        with allure.step("Проверяем статус код"):
+            assert resp.status_code == constants.UNPROCESSABLE_ENTITY
 
 
 @allure.feature("Создание продавца")
@@ -87,14 +91,16 @@ def test_create_seller_with_no_field(api_client, user_data, field):
 @allure.tag("Negative")
 def test_create_seller_with_existing_inn(api_client, user_data):
     first_test_data = user_data
-    first_resp = api_client.create_seller(first_test_data)
-
-    with allure.step("Проверка статус кода первого продавца"):
-        assert first_resp.status_code == constants.SUCCESS
-
     existing_inn = first_test_data["inn"]
-    second_test_data = prepare_custom_user_data(user_data, {"inn": existing_inn})
-    second_resp = api_client.create_seller(second_test_data)
+    with allure.step(f"Создание первого продавца с инн = {existing_inn}"):
+        first_resp = api_client.create_seller(first_test_data)
 
-    with allure.step("Проверка статус кода второго продавца"):
-        assert second_resp.status_code == constants.CONFLICT
+        with allure.step("Проверка статус кода первого продавца"):
+            assert first_resp.status_code == constants.SUCCESS
+
+            with allure.step(f"Создание второго продавца с инн = {existing_inn}"):
+                second_test_data = prepare_custom_user_data(user_data, {"inn": existing_inn})
+                second_resp = api_client.create_seller(second_test_data)
+
+                with allure.step("Проверка статус кода второго продавца"):
+                    assert second_resp.status_code == constants.CONFLICT

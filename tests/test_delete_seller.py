@@ -19,5 +19,5 @@ def test_delete_user(api_client, create_seller):
 def test_delete_not_exist_seller(api_client):
     not_exist_id = 10 ** 9
     resp = api_client.delete_seller(not_exist_id)
-    with allure.step("Провевряем статус код"):
+    with allure.step("Проверяем статус код"):
         assert resp.status_code == constants.NOT_FOUND
