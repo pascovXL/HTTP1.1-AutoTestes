@@ -2,6 +2,7 @@ import allure
 
 from helpers import constants
 
+
 @allure.story("Удаление продавца")
 @allure.title("Проверка успешного удаления продавца")
 @allure.tag("Positive")
