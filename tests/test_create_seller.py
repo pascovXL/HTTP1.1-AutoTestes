@@ -99,7 +99,8 @@ def test_create_seller_with_existing_inn(api_client, user_data):
     existing_inn = first_test_data["inn"]
     with allure.step(f"Создание первого продавца с инн = {existing_inn}"):
         first_resp = api_client.create_seller(first_test_data)
-        with allure.step(f"Тело ответа : {first_resp.json()}"): pass
+        with allure.step(f"Тело ответа : {first_resp.json()}"):
+            pass
 
     with allure.step("Проверка статус кода первого продавца"):
         assert first_resp.status_code == constants.SUCCESS
@@ -107,7 +108,8 @@ def test_create_seller_with_existing_inn(api_client, user_data):
     with allure.step(f"Создание второго продавца с инн = {existing_inn}"):
         second_test_data = prepare_custom_user_data(user_data, {"inn": existing_inn})
         second_resp = api_client.create_seller(second_test_data)
-        with allure.step(f"Тело ответа : {second_resp.json()}"): pass
+        with allure.step(f"Тело ответа : {second_resp.json()}"):
+            pass
 
     with allure.step("Проверка статус кода второго продавца"):
         assert second_resp.status_code == constants.CONFLICT
