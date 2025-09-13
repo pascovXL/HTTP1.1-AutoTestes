@@ -1,0 +1,19 @@
+{
+  "detail": [
+    {
+      "type": "missing",
+      "loc": [
+        "body",
+        "email"
+      ],
+      "msg": "Field required",
+      "input": {
+        "company_name": "Larry Mccullough",
+        "phone": "+73736294757",
+        "account_number": 74991371667852037942,
+        "inn": 4450877136,
+        "bik": 889472964
+      }
+    }
+  ]
+}

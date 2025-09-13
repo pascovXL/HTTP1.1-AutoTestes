@@ -1,0 +1,19 @@
+{
+  "detail": [
+    {
+      "type": "missing",
+      "loc": [
+        "body",
+        "account_number"
+      ],
+      "msg": "Field required",
+      "input": {
+        "company_name": "Michelle Bates",
+        "phone": "+70886149567",
+        "email": "moranrebecca@example.com",
+        "inn": 3251940947,
+        "bik": 153426503
+      }
+    }
+  ]
+}

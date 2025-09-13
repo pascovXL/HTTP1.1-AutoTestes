@@ -1,0 +1,19 @@
+{
+  "detail": [
+    {
+      "type": "missing",
+      "loc": [
+        "body",
+        "bik"
+      ],
+      "msg": "Field required",
+      "input": {
+        "company_name": "William Gonzalez",
+        "phone": "+70860952341",
+        "email": "ubrown@example.net",
+        "account_number": 88705990213719335646,
+        "inn": 4348513074
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "detail": [
+    {
+      "type": "missing",
+      "loc": [
+        "body",
+        "bik"
+      ],
+      "msg": "Field required",
+      "input": {
+        "company_name": "Dylan Garcia",
+        "phone": "+73104303906",
+        "email": "pamelanielsen@example.org",
+        "account_number": 21445426988486167054,
+        "inn": 7807498273
+      }
+    }
+  ]
+}

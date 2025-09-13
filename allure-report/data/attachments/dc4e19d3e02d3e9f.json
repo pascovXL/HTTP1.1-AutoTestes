@@ -1,0 +1,19 @@
+{
+  "detail": [
+    {
+      "type": "missing",
+      "loc": [
+        "body",
+        "email"
+      ],
+      "msg": "Field required",
+      "input": {
+        "company_name": "Lindsey Miller",
+        "phone": "+77601957035",
+        "account_number": 26464380887186479346,
+        "inn": 5440286072,
+        "bik": 761909125
+      }
+    }
+  ]
+}

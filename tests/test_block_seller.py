@@ -22,8 +22,9 @@ def test_change_block_seller(api_client, create_seller, value):
         resp_patch = api_client.patch_seller(test_update_data)
         resp_get = api_client.get_seller(seller_id)
         with allure.step("Проверяем статус код и изменение данных"):
-            assert resp_patch.status_code == constants.NO_CONTENT
-            assert resp_get.json().get("is_blocked") == value
+            with allure.step(f"Тело ответа GET: {resp_get.json()}"):
+                assert resp_patch.status_code == constants.NO_CONTENT
+                assert resp_get.json().get("is_blocked") == value
 
 
 @allure.story("Блокировка продавца")
@@ -51,5 +52,6 @@ def test_change_other_field(api_client, create_seller, field, value):
         resp_get = api_client.get_seller(seller_id)
         resp_json = resp_get.json()
         with allure.step("Проверяем статус код и изменение данных"):
-            assert resp_patch.status_code == constants.NO_CONTENT
-            assert resp_json[field] == test_data[field]
+            with allure.step(f"Тело ответа GET: {resp_get.json()}"):
+                assert resp_patch.status_code == constants.NO_CONTENT
+                assert resp_json[field] == test_data[field]

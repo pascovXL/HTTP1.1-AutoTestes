@@ -1,0 +1,19 @@
+{
+  "detail": [
+    {
+      "type": "missing",
+      "loc": [
+        "body",
+        "email"
+      ],
+      "msg": "Field required",
+      "input": {
+        "company_name": "Jennifer Hunt",
+        "phone": "+72816775516",
+        "account_number": 91019763107220501996,
+        "inn": 7255664847,
+        "bik": 298826820
+      }
+    }
+  ]
+}
