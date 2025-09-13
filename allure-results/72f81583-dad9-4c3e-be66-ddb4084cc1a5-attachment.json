@@ -1,0 +1,19 @@
+{
+  "detail": [
+    {
+      "type": "missing",
+      "loc": [
+        "body",
+        "email"
+      ],
+      "msg": "Field required",
+      "input": {
+        "company_name": "Jessica Moore",
+        "phone": "+79949753877",
+        "account_number": 21759744819845423032,
+        "inn": 1497032508,
+        "bik": 543996609
+      }
+    }
+  ]
+}
